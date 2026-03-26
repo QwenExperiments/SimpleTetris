@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-container {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    canvas {
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 200px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #00f0f0;
+      border-bottom: 2px solid #00f0f0;
+      padding-bottom: 8px;
+    }
+
+    .high-scores-list {
+      list-style: none;
+    }
+
+    .high-scores-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+
+    .high-scores-list li:last-child {
+      border-bottom: none;
+    }
+
+    .score-value {
+      color: #f0a000;
+      font-weight: bold;
+    }
+
+    .controls-info {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: #cccccc;
+    }
+
+    .controls-info kbd {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      min-width: 80px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00f0f0 0%, #00a0a0 100%);
+      color: #1a1a2e;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 240, 240, 0.4);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #f0a000 0%, #a07000 100%);
+      color: #1a1a2e;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(240, 160, 0, 0.4);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #f00000 0%, #a00000 100%);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(240, 0, 0, 0.4);
+    }
+
+    .status {
+      text-align: center;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #888888;
+    }
+
+    @media (max-width: 768px) {
+      .game-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sidebar {
+        width: 100%;
+        max-width: 400px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Tetris</h1>
+  
+  <div class="game-container">
+    <canvas id="tetris-canvas"></canvas>
+    
+    <div class="sidebar">
+      <div class="panel">
+        <h2>High Scores</h2>
+        <ul class="high-scores-list" id="high-scores">
+          <li>No scores yet</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>Controls</h2>
+        <div class="controls-info">
+          <kbd>←</kbd> <kbd>→</kbd> Move piece<br>
+          <kbd>↑</kbd> Rotate clockwise<br>
+          <kbd>↓</kbd> Soft drop<br>
+          <kbd>Space</kbd> Hard drop<br>
+          <kbd>P</kbd> Pause/Resume<br>
+          <kbd>R</kbd> Restart (game over)<br>
+          <kbd>Shift+Z</kbd> Rotate counter-clockwise
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn-primary" id="start-btn">Start</button>
+        <button class="btn-secondary" id="pause-btn">Pause</button>
+        <button class="btn-danger" id="reset-btn">Reset</button>
+      </div>
+
+      <div class="status" id="status">Press Start to play!</div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
