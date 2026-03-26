@@ -1,0 +1,20 @@
+{
+  "name": "tetris-game",
+  "version": "1.0.0",
+  "description": "A mod-friendly web-based Tetris game built with TypeScript",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && npx gh-pages -d dist"
+  },
+  "keywords": ["tetris", "game", "typescript", "modding"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3"
+  }
+}
